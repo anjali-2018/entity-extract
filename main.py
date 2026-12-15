@@ -62,10 +62,10 @@ def verify_token(token: str):
                 detail="Invalid client",
             )
 
-           return payload
+        return payload
 
-        except jwt.PyJWTError:
-            raise HTTPException(
+    except jwt.PyJWTError:
+        raise HTTPException(
                 status_code=401,
                 detail="Invalid or expired token",
         )
