@@ -56,7 +56,7 @@ def verify_token(token: str):
                 detail="Invalid token type",
             )
 
-           if payload.get("client_id") != CLIENT_ID:
+        if payload.get("client_id") != CLIENT_ID:
             raise HTTPException(
                 status_code=401,
                 detail="Invalid client",
@@ -64,10 +64,10 @@ def verify_token(token: str):
 
            return payload
 
-    except jwt.PyJWTError:
-        raise HTTPException(
-            status_code=401,
-            detail="Invalid or expired token",
+        except jwt.PyJWTError:
+            raise HTTPException(
+                status_code=401,
+                detail="Invalid or expired token",
         )
         
 class TextRequest(BaseModel):
